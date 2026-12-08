@@ -741,7 +741,7 @@ footer .slogan-footer { font-size: 11px; color: var(--muted-dark); letter-spacin
     </a>
   </div>
   <div class="link-row">
-    <a class="link-tile" href="https://jinjjabg-hub.github.io/MANDU/?u=lee-junghwan" target="_blank" rel="noopener" aria-label="MANDU">
+    <a class="link-tile" href="https://mandu.bizmy.net/?u=mandu_jkdw3" target="_blank" rel="noopener" aria-label="MANDU">
       <img src="https://cardbook.bizmy.net/mandu-icon.png" alt="MANDU" width="56" height="56">
     </a>
     <a class="link-tile" href="https://instagram.com/chunpung_farm" target="_blank" rel="noopener" aria-label="Instagram">
@@ -927,7 +927,7 @@ async function _manduWaitFirebase(maxTries) {
   return typeof firebase !== 'undefined' && firebase.apps && firebase.apps.length > 0;
 }
 async function _manduFinishActivate(user) {
-  const slug = 'lee-junghwan';
+  const slug = 'mandu_jkdw3';
   const db = firebase.firestore();
   const existing = await db.collection('manduid_index').doc(slug).get();
   if (existing.exists && existing.data().uid !== user.uid) {
@@ -965,7 +965,7 @@ async function activateMandu() {
     const provider = new firebase.auth.GoogleAuthProvider();
     const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
     if (isMobile) {
-      sessionStorage.setItem('_manduPendingSlug', 'lee-junghwan');
+      sessionStorage.setItem('_manduPendingSlug', 'mandu_jkdw3');
       await auth.signInWithRedirect(provider);
       return;
     }
