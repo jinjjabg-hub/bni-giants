@@ -583,7 +583,7 @@ footer .slogan-footer { font-size: 11px; color: var(--muted-dark); letter-spacin
     </a>
   </div>
   <div class="link-row" style="max-width:200px">
-    <a class="link-tile" href="https://jinjjabg-hub.github.io/MANDU/?u=kim-eunji" target="_blank" rel="noopener" aria-label="MANDU">
+    <a class="link-tile" href="https://mandu.bizmy.net/?u=vCxz5212" target="_blank" rel="noopener" aria-label="MANDU">
       <img src="https://cardbook.bizmy.net/mandu-icon.png" alt="MANDU" width="56" height="56">
     </a>
     <a class="link-tile" href="https://www.instagram.com/richroot_theyel" target="_blank" rel="noopener" aria-label="Instagram">
@@ -745,7 +745,7 @@ async function _manduWaitFirebase(maxTries) {
   return typeof firebase !== 'undefined' && firebase.apps && firebase.apps.length > 0;
 }
 async function _manduFinishActivate(user) {
-  const slug = 'kim-eunji';
+  const slug = 'vCxz5212';
   const db = firebase.firestore();
   const existing = await db.collection('manduid_index').doc(slug).get();
   if (existing.exists && existing.data().uid !== user.uid) {
@@ -783,7 +783,7 @@ async function activateMandu() {
     const provider = new firebase.auth.GoogleAuthProvider();
     const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
     if (isMobile) {
-      sessionStorage.setItem('_manduPendingSlug', 'kim-eunji');
+      sessionStorage.setItem('_manduPendingSlug', 'vCxz5212');
       await auth.signInWithRedirect(provider);
       return;
     }
