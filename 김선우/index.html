@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="manifest" href="manifest.json">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F8F3EA">
+<title>김선우 | 한마음농산 · the꼬시네</title>
+<meta name="description" content="1970년대부터 3대 50년을 이어온 전통 방앗간. 참기름 · 들기름 · 고춧가루 · 생강청 · 상황버섯, 기업 명절 선물세트와 식당 정기 직거래.">
+<meta property="og:title" content="김선우 대표 | 한마음농산 · the꼬시네">
+<meta property="og:description" content="3대를 이어온 50년의 고소함 — 전통 참기름 · 들기름 · 기업 선물세트 · 식당 정기 직거래">
+<meta property="og:image" content="https://jinjjabg-hub.github.io/bni-giants/%EA%B9%80%EC%84%A0%EC%9A%B0/og.png">
+<meta property="og:url" content="https://jinjjabg-hub.github.io/bni-giants/%EA%B9%80%EC%84%A0%EC%9A%B0/">
+<meta property="og:type" content="website">
+<link rel="preload" as="image" href="hero.webp" fetchpriority="high">
+<style>
+@font-face{font-family:'Paperlogy';src:url('Paperlogy-4Regular.woff2') format('woff2');font-weight:400;font-display:swap;}
+@font-face{font-family:'Paperlogy';src:url('Paperlogy-7Bold.woff2') format('woff2');font-weight:700 900;font-display:swap;}
+
+/* 브랜드(고객 지정): 크림 샴페인 #F8F3EA / 아이보리 #FFFDF9 / 샴페인 골드 #C6A15B / 로열 브론즈 #6E5233
+   다크그린은 히어로 사진 배경에만 쓴다. */
+:root{
+  --gold:#C6A15B;        /* 포인트(버튼·라인) — 샴페인 골드 */
+  --gold-soft:#E2C98F;   /* 어두운 배경(히어로·WHY) 위 글자용 밝은 골드 */
+  --bronze:#6E5233;      /* 밝은 배경 위 포인트 글자·아이콘 — 로열 브론즈 */
+  --dark:#F8F3EA;        /* 기본 섹션 배경 — 크림 샴페인 */
+  --dark2:#FFFDF9;       /* 교차 섹션 배경 — 아이보리 */
+  --ink:#2E2418;         /* 본문 글자 */
+  --sub:#5f5242;         /* 보조 글자 */
+  --gray:#8f8373;
+  --light:#F8F3EA;
+  --line:rgba(110,82,51,0.16);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{background:#EFE7D8;}
+body{font-family:'Paperlogy','Apple SD Gothic Neo','Noto Sans KR',sans-serif;color:var(--ink);}
+.card{max-width:430px;margin:0 auto;background:var(--dark);min-height:100vh;position:relative;overflow-x:hidden;box-shadow:0 0 40px rgba(110,82,51,0.12);}
+[data-lang]{display:none;}
+[data-lang].active{display:inline;}
+div[data-lang].active,p[data-lang].active{display:block;}
+/* 한국어는 단어 중간에서 줄이 끊기지 않게 (중국어·일본어에는 적용 금지: 줄바꿈이 사라짐) */
+[data-lang="kr"]{word-break:keep-all;overflow-wrap:break-word;}
+
+/* ===== 아이콘 (이모지 금지 — 스프라이트 #i-* 라인 아이콘) ===== */
+.ico{width:1.2em;height:1.2em;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;vertical-align:-0.22em;}
+.ico-chip{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:38px;height:38px;border-radius:11px;background:rgba(198,161,91,0.14);border:1px solid rgba(198,161,91,0.55);color:var(--bronze);}
+.ico-chip .ico{width:19px;height:19px;}
+
+/* ===== 언어 스위치 ===== */
+.lang-bar{position:fixed;top:14px;right:max(14px, calc((100vw - 430px)/2 + 14px));z-index:30;display:flex;gap:4px;background:rgba(0,0,0,0.42);backdrop-filter:blur(6px);border-radius:20px;padding:4px;}
+.lang-btn{border:none;background:transparent;color:rgba(255,255,255,0.7);font-size:10.5px;font-weight:700;padding:5px 9px;border-radius:14px;cursor:pointer;font-family:inherit;}
+.lang-btn.on{background:var(--gold);color:#2E2418;}
+
+/* ===== HERO (사진 배경이 다크그린) ===== */
+.hero{position:relative;overflow:hidden;background:#0d1b14;color:#fff;}
+.hero img{width:100%;height:auto;display:block;}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease;}
+.hero video.on{opacity:1;}
+@media (prefers-reduced-motion:no-preference){
+  .hero img{animation:heroIn 2.4s cubic-bezier(.2,.7,.2,1) both;}
+  .hero-txt>*{animation:heroRise .9s cubic-bezier(.2,.7,.2,1) both;}
+  .hero-co{animation-delay:1.0s;}
+  .hero-name{animation-delay:1.15s;}
+  .hero-role{animation-delay:1.3s;}
+  .hero.has-motion img{animation:none;opacity:0;}
+  .hero.has-motion.motion-done img{opacity:1;}
+  .hero.has-motion .hero-co{animation-delay:.3s;}
+  .hero.has-motion .hero-name{animation-delay:.45s;}
+  .hero.has-motion .hero-role{animation-delay:.6s;}
+}
+@keyframes heroIn{from{opacity:0;transform:scale(1.09);filter:blur(10px);}to{opacity:1;transform:none;filter:none;}}
+@keyframes heroRise{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+.hero-grad{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,0.12) 0%,rgba(0,0,0,0) 45%,rgba(13,27,20,0.72) 82%,rgba(13,27,20,0.92) 100%);}
+.hero-txt{position:absolute;left:0;right:0;bottom:22px;padding:0 24px;z-index:2;}
+.hero-co{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:0.22em;color:var(--gold-soft);font-weight:700;margin-bottom:7px;}
+.hero-co .ico{width:16px;height:16px;}
+.hero-name{font-size:34px;font-weight:900;line-height:1.1;text-shadow:0 2px 14px rgba(0,0,0,0.6);}
+.hero-role{font-size:13px;color:rgba(255,255,255,0.88);margin-top:6px;font-weight:400;}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent);z-index:3;}
+
+/* ===== 프로필 ===== */
+.profile-sec{padding:30px 24px 38px;text-align:center;background:var(--dark);}
+.profile-img{width:104px;height:104px;border-radius:50%;object-fit:cover;object-position:top;border:3px solid var(--gold);display:block;margin:0 auto 14px;position:relative;z-index:3;box-shadow:0 6px 22px rgba(110,82,51,0.22);}
+.profile-tag{display:inline-flex;align-items:center;gap:6px;background:rgba(198,161,91,0.12);border:1px solid rgba(198,161,91,0.6);color:var(--bronze);font-size:11px;font-weight:700;letter-spacing:0.08em;padding:7px 16px;border-radius:20px;margin-bottom:14px;}
+.slogan{font-size:20px;font-weight:900;line-height:1.45;letter-spacing:0.01em;color:var(--ink);}
+.slogan em{font-style:normal;color:var(--bronze);}
+.slogan-sub{font-size:12.5px;color:var(--gray);margin-top:10px;line-height:1.6;}
+.slogan-sub b{color:var(--bronze);font-weight:700;}
+
+/* ===== 섹션 공통 ===== */
+.sec{padding:44px 24px;}
+.sec-label{font-size:10.5px;letter-spacing:0.24em;color:var(--gold);font-weight:700;margin-bottom:8px;}
+.sec-title{font-size:23px;font-weight:900;line-height:1.3;margin-bottom:22px;color:var(--ink);}
+.sec-title .thin{font-weight:400;color:var(--gray);font-size:14px;display:block;margin-top:6px;line-height:1.55;}
+
+/* ===== ABOUT ===== */
+.about{background:var(--dark2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+.about-txt{font-size:14.5px;line-height:1.85;color:var(--sub);}
+.about-txt b{color:var(--bronze);}
+.kw-wrap{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px;}
+.kw-tag{background:#fff;border:1px solid var(--line);color:var(--sub);font-size:11px;font-weight:700;padding:6px 12px;border-radius:16px;}
+.kw-tag.hot{background:rgba(198,161,91,0.14);border-color:rgba(198,161,91,0.6);color:var(--bronze);}
+
+/* ===== BG 섹션 ===== */
+.bg-section{position:relative;overflow:hidden;}
+.bg-img{position:absolute;inset:0;background-size:cover;background-position:center;}
+.bg-ov{position:absolute;inset:0;}
+.bg-section .sec{position:relative;z-index:1;}
+/* WHY — 로열 브론즈 포인트 섹션 (방앗간 사진 위 브론즈 오버레이) */
+.why-bg{background-image:url('portfolio7.jpg');background-position:center 30%;}
+.why-ov{background:linear-gradient(to bottom,rgba(74,54,32,0.9) 0%,rgba(60,43,25,0.93) 100%);}
+.why-sec{color:#fff;}
+.why-sec .sec-label{color:var(--gold-soft);}
+.why-sec .sec-title{color:#fff;}
+/* DIFFERENCE — 크림 위에 제품 사진을 아주 옅게 */
+.svc-bg{background-image:url('portfolio1.jpg');background-position:center;}
+.svc-ov{background:rgba(248,243,234,0.94);}
+
+/* ===== WHY ===== */
+.why-card{background:rgba(255,253,249,0.07);backdrop-filter:blur(3px);border:1px solid rgba(226,201,143,0.3);border-radius:14px;padding:22px 20px;margin-bottom:12px;}
+.why-num{font-size:11px;color:var(--gold-soft);font-weight:700;letter-spacing:0.16em;margin-bottom:8px;}
+.why-t{font-size:16.5px;font-weight:900;margin-bottom:9px;line-height:1.35;}
+.why-d{font-size:13px;line-height:1.75;color:rgba(255,253,249,0.84);}
+.why-d strong{color:var(--gold-soft);}
+
+/* ===== DIFFERENCE ===== */
+.diff{background:transparent;}
+.diff-item{display:flex;gap:14px;padding:20px 18px;margin-bottom:12px;background:var(--dark2);border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 12px rgba(110,82,51,0.06);}
+.diff-item:last-child{margin-bottom:0;}
+.diff-num{font-size:20px;font-weight:900;color:var(--gold);min-width:34px;line-height:1.2;}
+.diff-t{font-size:14.5px;font-weight:900;margin-bottom:6px;line-height:1.4;color:var(--ink);}
+.diff-d{font-size:12.5px;line-height:1.7;color:var(--sub);}
+.diff-d b{color:var(--bronze);}
+
+/* ===== REFERRAL 슬라이더 ===== */
+.ref-sec{background:var(--dark2);border-top:1px solid var(--line);}
+.ref-track-wrap{overflow:hidden;border-radius:14px;}
+.ref-track{display:flex;transition:transform 0.35s ease;}
+.ref-card{min-width:100%;}
+.ref-inner{background:#fff;border:1px solid rgba(198,161,91,0.5);border-radius:14px;padding:24px 20px;min-height:280px;box-shadow:0 4px 18px rgba(110,82,51,0.08);}
+.ref-num{font-size:10.5px;letter-spacing:0.2em;color:var(--gold);font-weight:700;margin-bottom:10px;}
+.ref-title{display:flex;align-items:center;gap:12px;font-size:17px;font-weight:900;margin-bottom:18px;line-height:1.4;color:var(--ink);}
+.ref-item{display:flex;gap:9px;margin-bottom:9px;font-size:12.5px;line-height:1.6;color:var(--sub);}
+.ref-check{color:var(--gold);width:14px;height:14px;margin-top:3px;stroke-width:2.5;}
+.ref-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:16px;}
+.ref-btn{width:34px;height:34px;border-radius:50%;border:1px solid rgba(110,82,51,0.3);background:#fff;color:var(--bronze);font-size:17px;cursor:pointer;line-height:1;}
+.ref-dots{display:flex;gap:6px;}
+.ref-dot{width:7px;height:7px;border-radius:50%;background:rgba(110,82,51,0.2);cursor:pointer;}
+.ref-dot.active{background:var(--gold);width:18px;border-radius:4px;}
+.ref-counter{text-align:center;font-size:11px;color:var(--gray);margin-top:8px;}
+
+/* ===== PORTFOLIO ===== */
+.port{background:var(--dark);border-top:1px solid var(--line);}
+.port-track-wrap{overflow:hidden;border-radius:14px;}
+.port-track{display:flex;transition:transform 0.5s ease;}
+.port-slide{min-width:100%;}
+.port-slide img{width:100%;display:block;border-radius:14px;aspect-ratio:4/5;object-fit:cover;background:#e9e0cf;}
+.port-name{font-size:12.5px;font-weight:700;color:var(--ink);text-align:center;margin-top:10px;}
+.cta-order{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:24px;background:var(--bronze);color:#fff;text-align:center;text-decoration:none;font-weight:900;font-size:15px;padding:17px;border-radius:12px;box-shadow:0 6px 20px rgba(110,82,51,0.28);border:1px solid var(--gold);}
+
+/* ===== CAREER ===== */
+.career-sec{background:var(--dark2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+.career-item{display:flex;align-items:flex-start;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);}
+.career-item:last-child{border-bottom:none;}
+.career-t{font-size:14px;font-weight:900;margin-bottom:5px;color:var(--ink);}
+.career-d{font-size:12px;line-height:1.7;color:var(--sub);}
+
+/* ===== CONTACT ===== */
+.contact{background:var(--light);color:var(--ink);}
+.contact .sec-label{color:var(--gold);}
+.contact .sec-title{color:var(--ink);}
+.con-grid{display:grid;grid-template-columns:1fr;gap:8px;}
+.con-item{display:flex;flex-direction:column;gap:3px;background:#fff;border-radius:10px;padding:13px 14px;text-decoration:none;color:var(--ink);box-shadow:0 1px 8px rgba(110,82,51,0.08);}
+.con-item-top{display:flex;align-items:center;gap:7px;}
+.con-icon{width:15px;height:15px;color:var(--bronze);}
+.con-label{font-size:9px;color:#8f8373;font-weight:700;letter-spacing:0.05em;}
+.con-value{font-size:13px;font-weight:700;word-break:break-all;}
+
+/* ===== 액션버튼 ===== */
+.actions-wrap{padding:26px 24px 10px;background:var(--light);display:flex;flex-direction:column;gap:10px;}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:16px;border-radius:12px;font-size:14.5px;font-weight:900;cursor:pointer;font-family:inherit;text-decoration:none;border:none;}
+.btn-red{background:var(--bronze);color:#fff;box-shadow:0 4px 16px rgba(110,82,51,0.25);}
+.btn-out{background:#fff;color:var(--ink);border:1.5px solid rgba(198,161,91,0.6);}
+
+/* ===== 푸터 ===== */
+footer{background:var(--light);text-align:center;padding:28px 24px 40px;}
+.footer-logo{display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:900;color:var(--bronze);letter-spacing:0.06em;}
+.footer-logo .ico{color:var(--gold);}
+.footer-sub{font-size:10.5px;color:#9c8f7d;margin-top:6px;}
+
+/* ── 링크 로고 줄 / 주소 한 줄 (dica-namecard 2026-11-04 표준) ── */
+.link-row { display:flex; justify-content:center; flex-wrap:wrap; gap:16px; margin:16px auto; max-width:288px; }
+.link-tile { display:block; line-height:0; border-radius:16px; overflow:hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.12); position:relative; }
+.link-tile img, .link-tile svg { width:56px; height:56px; display:block; background:#fff; }
+.link-tile .tile-glyph { position:absolute; inset:0; margin:auto; width:30px; height:30px; background:none; color:#fff; }
+.link-tile .tile-glyph.sm { width:24px; height:24px; }
+.link-tile:active { transform: scale(0.94); }
+.addr-line { display:flex; align-items:center; gap:10px; background:#fff; border-radius:12px; padding:12px 14px; text-decoration:none; border:1px solid rgba(110,82,51,0.1); margin-top:8px; }
+.addr-pin { width:18px; height:18px; color:var(--bronze); }
+.addr-text { flex:1; font-size:12.5px; font-weight:600; color:var(--ink); line-height:1.5; }
+.addr-text small { display:block; font-size:10px; color:#8f8373; font-weight:700; letter-spacing:0.05em; }
+.addr-map { font-size:12px; font-weight:700; color:var(--bronze); white-space:nowrap; }
+</style>
+<script src="../dica-i18n.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/> <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/> <path d="M12 8v13"/> <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/> <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></symbol>
+<symbol id="i-utensils" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/> <path d="M7 2v20"/> <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/> <path d="M2 12h20"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/> <path d="M3 6h18"/> <path d="M16 10a4 4 0 0 1-8 0"/></symbol>
+<symbol id="i-award" viewBox="0 0 24 24"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/> <circle cx="12" cy="8" r="6"/></symbol>
+<symbol id="i-building" viewBox="0 0 24 24"><path d="M10 12h4"/> <path d="M10 8h4"/> <path d="M14 21v-3a2 2 0 0 0-4 0v3"/> <path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"/> <path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/> <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/> <circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/> <path d="m21.854 2.147-10.94 10.939"/></symbol>
+<symbol id="i-user-plus" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/> <circle cx="9" cy="7" r="4"/> <line x1="19" x2="19" y1="8" y2="14"/> <line x1="22" x2="16" y1="11" y2="11"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M15 13a3 3 0 1 0-6 0"/> <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/> <circle cx="12" cy="8" r="2"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 21v-6"/> <path d="M12 21V3"/> <path d="M19 21V9"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="b-instagram" viewBox="0 0 24 24"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077" fill="currentColor" stroke="none"/></symbol>
+<symbol id="b-naver" viewBox="0 0 24 24"><path d="M16.273 12.845 7.376 0H0v24h7.726V11.156L16.624 24H24V0h-7.727v12.845Z" fill="currentColor" stroke="none"/></symbol>
+</svg>
+<div class="card">
+
+  <!-- 언어 스위치 -->
+  <div class="lang-bar">
+    <button class="lang-btn on" onclick="switchLang('kr',this)">KR</button>
+    <button class="lang-btn" onclick="switchLang('en',this)">EN</button>
+    <button class="lang-btn" onclick="switchLang('jp',this)">JP</button>
+    <button class="lang-btn" onclick="switchLang('cn',this)">CN</button>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero" data-motion="">
+    <img src="hero.webp" alt="김선우" width="980" height="1225" fetchpriority="high">
+    <div class="hero-grad"></div>
+    <div class="hero-txt">
+      <div class="hero-co"><svg class="ico" aria-hidden="true"><use href="#i-leaf"/></svg>HANMAEUM · the kkosine</div>
+      <div class="hero-name">
+        <span data-lang="kr" class="active">김선우</span>
+        <span data-lang="en">Kim Sun-woo</span>
+        <span data-lang="jp">キム・ソヌ</span>
+        <span data-lang="cn">Kim Sun-woo</span>
+      </div>
+      <div class="hero-role">
+        <span data-lang="kr" class="active">한마음농산 · the꼬시네 대표</span>
+        <span data-lang="en">CEO, Hanmaeum Farm Products · the kkosine</span>
+        <span data-lang="jp">ハンマウム農産・the꼬시네 代表</span>
+        <span data-lang="cn">Hanmaeum 农产 · the꼬시네 代表</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 프로필 + 슬로건 -->
+  <div class="profile-sec">
+    <img src="profil.jpg" alt="김선우 프로필" class="profile-img">
+    <div class="profile-tag"><svg class="ico" aria-hidden="true"><use href="#i-leaf"/></svg>SINCE 1970s · 3RD GENERATION MILL</div>
+    <div class="slogan">
+      <span data-lang="kr" class="active">3대를 이어온 50년의 고소함,<br><em>정직으로 짜내는</em> 전통의 맛</span>
+      <span data-lang="en">50 years of nutty richness across three generations —<br><em>pressed with honesty,</em> the taste of tradition.</span>
+      <span data-lang="jp">三代受け継いだ50年の香ばしさ、<br><em>誠実に搾る</em>伝統の味</span>
+      <span data-lang="cn">三代传承五十年的醇香，<br><em>以诚实压榨的</em>传统味道</span>
+    </div>
+    <p class="slogan-sub">
+      <span data-lang="kr" class="active">전통 참기름 · 저온압착 들기름 · 고춧가루 · 생강청 · 상황버섯<br><b>3대 50년</b> 가업 방앗간 · 기업 선물세트</span>
+      <span data-lang="en">Traditional sesame oil · cold-pressed perilla oil · gochugaru · ginger syrup · sanghwang mushroom<br>A <b>three-generation, 50-year</b> family mill · corporate gift sets</span>
+      <span data-lang="jp">伝統ごま油・低温圧搾えごま油・唐辛子粉・生姜シロップ・メシマコブ<br><b>三代50年</b>の家業の製油所・企業ギフトセット</span>
+      <span data-lang="cn">传统芝麻油 · 低温压榨紫苏油 · 辣椒粉 · 生姜茶 · 桑黄菇<br><b>三代五十年</b>家族油坊 · 企业礼盒</span>
+    </p>
+  </div>
+
+  <!-- ABOUT -->
+  <div class="sec about">
+    <div class="sec-label">ABOUT</div>
+    <div class="sec-title">
+      <span data-lang="kr" class="active">1970년대부터 이어온<br>3대 방앗간</span>
+      <span data-lang="en">A Family Mill Since the 1970s,<br>Now in Its Third Generation</span>
+      <span data-lang="jp">1970年代から続く<br>三代の製油所</span>
+      <span data-lang="cn">始于1970年代的<br>三代油坊</span>
+    </div>
+    <p class="about-txt">
+      <span data-lang="kr" class="active">1970년대부터 3대를 이어온 <b>50년 전통 방앗간</b> 한마음농산(브랜드 the꼬시네)입니다. 직접 엄선한 <b>통참깨·통들깨와 원물</b>을 정직한 온도와 압력으로 짜내어, 가정과 식당, 기업 단체선물까지 믿고 찾는 프리미엄 전통 식품을 만듭니다.</span>
+      <span data-lang="en">Hanmaeum Farm Products (brand: the kkosine) is a <b>50-year traditional oil mill</b> run by the same family for three generations since the 1970s. We press hand-selected <b>whole sesame and perilla seeds</b> at honest temperatures and pressures, making premium traditional foods trusted by households, restaurants and corporate gift buyers alike.</span>
+      <span data-lang="jp">ハンマウム農産（ブランド：the꼬시네）は、1970年代から三代続く<b>50年伝統の製油所</b>です。自ら厳選した<b>丸ごとのごま・えごまと原料</b>を誠実な温度と圧力で搾り、家庭から飲食店、企業の団体ギフトまで信頼されるプレミアム伝統食品をつくっています。</span>
+      <span data-lang="cn">Hanmaeum 农产（品牌：the꼬시네）是自1970年代起三代传承的<b>五十年传统油坊</b>。我们以诚实的温度与压力压榨亲自精选的<b>整粒芝麻、紫苏籽与原料</b>，为家庭、餐厅乃至企业团购礼品提供值得信赖的高端传统食品。</span>
+    </p>
+    <div class="kw-wrap">
+      <span class="kw-tag hot"><span data-lang="kr" class="active">전통 참기름</span><span data-lang="en">Traditional Sesame Oil</span><span data-lang="jp">伝統ごま油</span><span data-lang="cn">传统芝麻油</span></span>
+      <span class="kw-tag hot"><span data-lang="kr" class="active">저온압착 들기름</span><span data-lang="en">Cold-pressed Perilla Oil</span><span data-lang="jp">低温圧搾えごま油</span><span data-lang="cn">低温压榨紫苏油</span></span>
+      <span class="kw-tag hot"><span data-lang="kr" class="active">기업 선물세트</span><span data-lang="en">Corporate Gift Sets</span><span data-lang="jp">企業ギフトセット</span><span data-lang="cn">企业礼盒</span></span>
+      <span class="kw-tag"><span data-lang="kr" class="active">고춧가루</span><span data-lang="en">Gochugaru</span><span data-lang="jp">唐辛子粉</span><span data-lang="cn">辣椒粉</span></span>
+      <span class="kw-tag"><span data-lang="kr" class="active">수제 생강청</span><span data-lang="en">Handmade Ginger Syrup</span><span data-lang="jp">手作り生姜シロップ</span><span data-lang="cn">手工生姜茶</span></span>
+      <span class="kw-tag"><span data-lang="kr" class="active">상황버섯</span><span data-lang="en">Sanghwang Mushroom</span><span data-lang="jp">メシマコブ</span><span data-lang="cn">桑黄菇</span></span>
+    </div>
+  </div>
+
+  <!-- WHY -->
+  <div class="bg-section">
+  <div class="bg-img why-bg"></div>
+  <div class="bg-ov why-ov"></div>
+  <div class="sec why-sec">
+    <div class="sec-label">WHY THE KKOSINE</div>
+    <div class="sec-title">
+      <span data-lang="kr" class="active">왜 the꼬시네여야 하는가</span>
+      <span data-lang="en">Why the kkosine</span>
+      <span data-lang="jp">なぜthe꼬시네なのか</span>
+      <span data-lang="cn">为什么选择 the꼬시네</span>
+    </div>
+
+    <div class="why-card">
+      <div class="why-num">WHY 01</div>
+      <div class="why-t">
+        <span data-lang="kr" class="active">50년 3대 가업의 착유 노하우</span>
+        <span data-lang="en">50 Years of Pressing Know-how</span>
+        <span data-lang="jp">三代50年の搾油ノウハウ</span>
+        <span data-lang="cn">三代五十年的榨油经验</span>
+      </div>
+      <div class="why-d">
+        <span data-lang="kr" class="active">1970년대부터 <strong>3대, 50년</strong> 동안 기름을 짜 왔습니다. 대를 이어 익힌 볶음과 압착 노하우로 <strong>탄맛 없이 맑고 진한 황금빛 기름</strong>을 만듭니다.</span>
+        <span data-lang="en">We have been pressing oil for <strong>three generations and 50 years</strong> since the 1970s. Roasting and pressing skills handed down in the family give us <strong>clear, rich, golden oil with no burnt taste</strong>.</span>
+        <span data-lang="jp">1970年代から<strong>三代・50年</strong>、油を搾り続けてきました。代々受け継いだ焙煎と圧搾のノウハウで、<strong>焦げ臭さのない澄んだ濃い黄金色の油</strong>をつくります。</span>
+        <span data-lang="cn">自1970年代起，我们已<strong>三代传承、榨油五十年</strong>。凭借代代相传的炒制与压榨经验，做出<strong>没有焦味、清澈浓郁的金黄色油</strong>。</span>
+      </div>
+    </div>
+
+    <div class="why-card">
+      <div class="why-num">WHY 02</div>
+      <div class="why-t">
+        <span data-lang="kr" class="active">100% 통원물 · 원산지 투명 표기</span>
+        <span data-lang="en">100% Whole Ingredients, Clear Origin Labels</span>
+        <span data-lang="jp">100%丸ごと原料・原産地を明確に表記</span>
+        <span data-lang="cn">100%整粒原料 · 产地透明标注</span>
+      </div>
+      <div class="why-d">
+        <span data-lang="kr" class="active"><strong>100% 엄선한 통원물</strong>만 씁니다. <strong>국산·수입산 라인을 나누어 투명하게 표기</strong>하니, 용도와 예산에 맞게 믿고 고르실 수 있습니다.</span>
+        <span data-lang="en">We use only <strong>100% hand-selected whole ingredients</strong>. <strong>Korean-grown and imported lines are kept separate and clearly labeled</strong>, so you can choose with confidence to fit your use and budget.</span>
+        <span data-lang="jp"><strong>100%厳選した丸ごとの原料</strong>だけを使います。<strong>国産・輸入産のラインを分けて明確に表記</strong>しているので、用途と予算に合わせて安心してお選びいただけます。</span>
+        <span data-lang="cn">只使用<strong>100%精选整粒原料</strong>。<strong>国产与进口产品线分开并透明标注</strong>，可按用途和预算放心选择。</span>
+      </div>
+    </div>
+
+    <div class="why-card">
+      <div class="why-num">WHY 03</div>
+      <div class="why-t">
+        <span data-lang="kr" class="active">도매시장 직거래 · B2B 대량 공급</span>
+        <span data-lang="en">Direct from the Wholesale Market, Ready for Bulk</span>
+        <span data-lang="jp">卸売市場から直取引・B2B大量供給</span>
+        <span data-lang="cn">批发市场直供 · B2B大批量供应</span>
+      </div>
+      <div class="why-d">
+        <span data-lang="kr" class="active"><strong>부산 반여농산물도매시장 양념동 32호</strong>에 자리 잡고 있어 원물 수급이 안정적입니다. 식당 정기 납품과 기업 단체 주문도 <strong>직거래</strong>로 공급합니다.</span>
+        <span data-lang="en">Based at <strong>Unit 32, Seasoning Building, Banyeo Agricultural Wholesale Market in Busan</strong>, we have a stable supply of raw ingredients. Regular restaurant deliveries and corporate bulk orders are supplied <strong>directly</strong>.</span>
+        <span data-lang="jp"><strong>釜山・盤如農産物卸売市場 ヤンニョム棟32号</strong>に拠点があり、原料の調達が安定しています。飲食店への定期納品や企業の団体注文も<strong>直取引</strong>で供給します。</span>
+        <span data-lang="cn">位于<strong>釜山盘如农产品批发市场调料栋32号</strong>，原料供应稳定。餐厅定期供货与企业团购也以<strong>直供</strong>方式提供。</span>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <!-- DIFFERENCE -->
+  <div class="bg-section">
+  <div class="bg-img svc-bg"></div>
+  <div class="bg-ov svc-ov"></div>
+  <div class="sec diff">
+    <div class="sec-label">DIFFERENCE</div>
+    <div class="sec-title">
+      <span data-lang="kr" class="active">무엇이 다른가</span>
+      <span data-lang="en">What Makes Us Different</span>
+      <span data-lang="jp">何が違うのか</span>
+      <span data-lang="cn">有何不同</span>
+    </div>
+
+    <div class="diff-item">
+      <div class="diff-num">01</div>
+      <div>
+        <div class="diff-t">
+          <span data-lang="kr" class="active">과하게 볶지 않는 건강한 착유</span>
+          <span data-lang="en">Healthy Pressing, Never Over-roasted</span>
+          <span data-lang="jp">焙煎しすぎない健康的な搾油</span>
+          <span data-lang="cn">不过度烘炒的健康压榨</span>
+        </div>
+        <div class="diff-d">
+          <span data-lang="kr" class="active">과도한 고온 볶음 없이 짜내고, 위생과 품질을 철저히 관리합니다.</span>
+          <span data-lang="en">We press without excessive high-heat roasting and keep strict control of hygiene and quality.</span>
+          <span data-lang="jp">過度な高温焙煎をせずに搾り、衛生と品質を徹底的に管理しています。</span>
+          <span data-lang="cn">不经过度高温烘炒即压榨，并严格把控卫生与品质。</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="diff-item">
+      <div class="diff-num">02</div>
+      <div>
+        <div class="diff-t">
+          <span data-lang="kr" class="active">기업·명절 맞춤 프리미엄 패키징</span>
+          <span data-lang="en">Custom Premium Packaging for Companies &amp; Holidays</span>
+          <span data-lang="jp">企業・名節向けオーダーメイドのプレミアム包装</span>
+          <span data-lang="cn">企业 · 节日定制高端包装</span>
+        </div>
+        <div class="diff-d">
+          <span data-lang="kr" class="active">명절·창립기념일·답례품 선물세트를 맞춤 구성하고, <b>로고 각인과 감사 카드</b>까지 대응합니다.</span>
+          <span data-lang="en">Gift sets for holidays, company anniversaries and thank-you gifts are custom-built — <b>logo engraving and thank-you cards</b> included.</span>
+          <span data-lang="jp">名節・創立記念日・引き出物のギフトセットをオーダーメイドで構成し、<b>ロゴ刻印やお礼カード</b>にも対応します。</span>
+          <span data-lang="cn">可定制节日、公司周年及答谢礼盒，并提供<b>Logo 刻印与感谢卡</b>。</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="diff-item">
+      <div class="diff-num">03</div>
+      <div>
+        <div class="diff-t">
+          <span data-lang="kr" class="active">식당 맞춤 정기 직거래 단가</span>
+          <span data-lang="en">Regular Direct-trade Pricing for Restaurants</span>
+          <span data-lang="jp">飲食店向け定期直取引の単価</span>
+          <span data-lang="cn">餐厅定期直供价格</span>
+        </div>
+        <div class="diff-d">
+          <span data-lang="kr" class="active">식당·프랜차이즈·반찬가게에 고춧가루·참기름을 정기 직거래 단가로 공급합니다.</span>
+          <span data-lang="en">We supply gochugaru and sesame oil to restaurants, franchises and side-dish shops at regular direct-trade prices.</span>
+          <span data-lang="jp">飲食店・フランチャイズ・惣菜店に唐辛子粉・ごま油を定期直取引の単価で供給します。</span>
+          <span data-lang="cn">以定期直供价格向餐厅、连锁店及小菜店供应辣椒粉与芝麻油。</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="diff-item">
+      <div class="diff-num">04</div>
+      <div>
+        <div class="diff-t">
+          <span data-lang="kr" class="active">한 곳에서 끝내는 선물 구성</span>
+          <span data-lang="en">One-stop Gift Selection</span>
+          <span data-lang="jp">一か所で完結するギフト構成</span>
+          <span data-lang="cn">一站式礼品搭配</span>
+        </div>
+        <div class="diff-d">
+          <span data-lang="kr" class="active">전통 기름부터 수제 생강청, ‘천의 상황’ 상황버섯까지 한 곳에서 선물 구성을 끝냅니다.</span>
+          <span data-lang="en">From traditional oils to handmade ginger syrup and "Cheon-ui Sanghwang" mushrooms — put together your whole gift in one place.</span>
+          <span data-lang="jp">伝統の油から手作り生姜シロップ、「天のサンファン」メシマコブまで、一か所でギフト構成が完結します。</span>
+          <span data-lang="cn">从传统油品到手工生姜茶、"天之桑黄"桑黄菇，一处即可完成礼品搭配。</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <!-- REFERRAL -->
+  <div class="sec ref-sec">
+    <div class="sec-label">REFERRAL</div>
+    <div class="sec-title">
+      <span data-lang="kr" class="active">이런 분을 소개해 주세요</span>
+      <span data-lang="en">Please Introduce Me To</span>
+      <span data-lang="jp">こんな方をご紹介ください</span>
+      <span data-lang="cn">请为我介绍这样的人</span>
+    </div>
+
+    <div class="ref-track-wrap">
+      <div class="ref-track" id="ref-track">
+
+        <div class="ref-card"><div class="ref-inner">
+          <div class="ref-num">REFERRAL 01</div>
+          <div class="ref-title"><span class="ico-chip"><svg class="ico" aria-hidden="true"><use href="#i-gift"/></svg></span><span><span data-lang="kr" class="active">기업·관공서·병원 총무팀</span><span data-lang="en">Admin Teams at Companies, Public Offices &amp; Hospitals</span><span data-lang="jp">企業・官公庁・病院の総務チーム</span><span data-lang="cn">企业 · 机关 · 医院行政部门</span></span></div>
+          <div class="ref-items">
+            <div class="ref-item"><svg class="ico ref-check" aria-hidden="true"><use href="#i-check"/></svg><span data-lang="kr" class="active">설·추석 명절 선물세트를 고르는 총무·인사 담당자</span><span data-lang="en">Admin or HR staff choosing Lunar New Year and Chuseok gift sets</span><span data-lang="jp">旧正月・秋夕のギフトセットを選ぶ総務・人事担当者</span><span data-lang="cn">正在挑选春节、中秋礼盒的行政或人事负责人</span></div>
+            <div class="ref-item"><svg class="ico ref-check" aria-hidden="true"><use href="#i-check"/></svg><span data-lang="kr" class="active">창립기념일·승진 축하 선물을 준비하는 기업</span><span data-lang="en">Companies preparing anniversary or promotion gifts</span><span data-lang="jp">創立記念日・昇進祝いのギフトを準備する企業</span><span data-lang="cn">准备公司周年或升职贺礼的企业</span></div>
+            <div class="ref-item"><svg class="ico ref-check" aria-hidden="true"><use href="#i-check"/></svg><span data-lang="kr" class="active">거래처 감사 선물에 회사 로고를 넣고 싶은 대표님</span><span data-lang="en">Business owners who want their logo on thank-you gifts for clients</span><span data-lang="jp">取引先へのお礼ギフトに自社ロゴを入れたい代表</span><span data-lang="cn">想在客户答谢礼上加入公司 Logo 的老板</span></div>
+          </div>
+        </div></div>
+
+        <div class="ref-card"><div class="ref-inner">
+          <div class="ref-num">REFERRAL 02</div>
+          <div class="ref-title"><span class="ico-chip"><svg class="ico" aria-hidden="true"><use href="#i-utensils"/></svg></span><span><span data-lang="kr" class="active">한식당·국밥집·반찬가게 사장님</span><span data-lang="en">Korean Restaurant, Gukbap &amp; Side-dish Shop Owners</span><span data-lang="jp">韓国料理店・クッパ店・惣菜店のオーナー</span><span data-lang="cn">韩餐馆 · 汤饭店 · 小菜店老板</span></span></div>
+          <div class="ref-items">
+            <div class="ref-item"><svg class="ico ref-check" aria-hidden="true"><use href="#i-check"/></svg><span data-lang="kr" class="active">고춧가루·참기름을 매달 꾸준히 쓰는 식당</span><span data-lang="en">Restaurants that go through gochugaru and sesame oil every month</span><span data-lang="jp">唐辛子粉・ごま油を毎月使い続ける飲食店</span><span data-lang="cn">每月稳定使用辣椒粉与芝麻油的餐厅</span></div>
+            <div class="ref-item"><svg class="ico ref-check" aria-hidden="true"><use href="#i-check"/></svg><span data-lang="kr" class="active">양념 품질과 단가를 안정적으로 맞출 거래처를 찾는 사장님</span><span data-lang="en">Owners looking for a supplier with steady quality and pricing</span><span data-lang="jp">品質と単価が安定した仕入れ先を探しているオーナー</span><span data-lang="cn">寻找品质与价格稳定的供货商的老板</span></div>
+            <div class="ref-item"><svg class="ico ref-check" aria-hidden="true"><use href="#i-check"/></svg><span data-lang="kr" class="active">가맹점에 같은 양념을 공급해야 하는 프랜차이즈 본사</span><span data-lang="en">Franchise HQs that need to supply the same seasonings to every store</span><span data-lang="jp">加盟店に同じ調味料を供給する必要があるフランチャイズ本部</span><span data-lang="cn">需要为各加盟店统一供应调料的连锁总部</span></div>
+          </div>
+        </div></div>
+
+        <div class="ref-card"><div class="ref-inner">
+          <div class="ref-num">REFERRAL 03</div>
+          <div class="ref-title"><span class="ico-chip"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg></span><span><span data-lang="kr" class="active">답례품·건강 선물을 찾는 분</span><span data-lang="en">People Looking for Return Gifts &amp; Health Gifts</span><span data-lang="jp">引き出物・健康ギフトを探している方</span><span data-lang="cn">寻找答谢礼 · 健康礼品的人</span></span></div>
+          <div class="ref-items">
+            <div class="ref-item"><svg class="ico ref-check" aria-hidden="true"><use href="#i-check"/></svg><span data-lang="kr" class="active">결혼식·돌잔치·행사 답례품을 고르는 분</span><span data-lang="en">People choosing return gifts for weddings, first-birthday parties or events</span><span data-lang="jp">結婚式・1歳の誕生祝い・イベントの引き出物を選ぶ方</span><span data-lang="cn">正在挑选婚礼、周岁宴或活动答谢礼的人</span></div>
+            <div class="ref-item"><svg class="ico ref-check" aria-hidden="true"><use href="#i-check"/></svg><span data-lang="kr" class="active">부모님·은사님께 생강청·상황버섯 같은 건강 선물을 드리려는 분</span><span data-lang="en">People wanting to give parents or mentors a health gift like ginger syrup or sanghwang mushroom</span><span data-lang="jp">ご両親や恩師に生姜シロップ・メシマコブなどの健康ギフトを贈りたい方</span><span data-lang="cn">想送父母或恩师生姜茶、桑黄菇等健康礼品的人</span></div>
+          </div>
+        </div></div>
+
+        <div class="ref-card"><div class="ref-inner">
+          <div class="ref-num">REFERRAL 04</div>
+          <div class="ref-title"><span class="ico-chip"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg></span><span><span data-lang="kr" class="active">K-푸드 수출·유통 바이어</span><span data-lang="en">K-food Export &amp; Distribution Buyers</span><span data-lang="jp">Kフード輸出・流通バイヤー</span><span data-lang="cn">K-Food 出口 · 流通采购商</span></span></div>
+          <div class="ref-items">
+            <div class="ref-item"><svg class="ico ref-check" aria-hidden="true"><use href="#i-check"/></svg><span data-lang="kr" class="active">전통 참기름·들기름·양념류를 해외에 소개할 수출 바이어</span><span data-lang="en">Export buyers bringing traditional sesame oil, perilla oil and seasonings overseas</span><span data-lang="jp">伝統ごま油・えごま油・調味料を海外に紹介する輸出バイヤー</span><span data-lang="cn">将传统芝麻油、紫苏油与调料推向海外的出口采购商</span></div>
+            <div class="ref-item"><svg class="ico ref-check" aria-hidden="true"><use href="#i-check"/></svg><span data-lang="kr" class="active">프리미엄 전통 식품 라인을 찾는 유통·편집숍 MD</span><span data-lang="en">Retail and select-shop buyers looking for a premium traditional food line</span><span data-lang="jp">プレミアム伝統食品ラインを探す流通・セレクトショップのMD</span><span data-lang="cn">寻找高端传统食品线的流通及买手店采购</span></div>
+          </div>
+        </div></div>
+
+      </div>
+    </div>
+    <div class="ref-nav">
+      <button class="ref-btn" onclick="refSlide(-1)">‹</button>
+      <div class="ref-dots" id="ref-dots"></div>
+      <button class="ref-btn" onclick="refSlide(1)">›</button>
+    </div>
+    <div class="ref-counter" id="ref-counter"></div>
+  </div>
+
+  <!-- PORTFOLIO -->
+  <div class="sec port">
+    <div class="sec-label">PRODUCTS</div>
+    <div class="sec-title">
+      <span data-lang="kr" class="active">the꼬시네 제품</span>
+      <span data-lang="en">the kkosine Products</span>
+      <span data-lang="jp">the꼬시네の製品</span>
+      <span data-lang="cn">the꼬시네 产品</span>
+      <span class="thin">
+        <span data-lang="kr" class="active">참기름 · 들기름 · 참깨 · 고춧가루 · 생강청 · 상황버섯</span>
+        <span data-lang="en">Sesame oil · perilla oil · sesame seeds · gochugaru · ginger syrup · sanghwang mushroom</span>
+        <span data-lang="jp">ごま油・えごま油・ごま・唐辛子粉・生姜シロップ・メシマコブ</span>
+        <span data-lang="cn">芝麻油 · 紫苏油 · 芝麻 · 辣椒粉 · 生姜茶 · 桑黄菇</span>
+      </span>
+    </div>
+
+    <div class="port-track-wrap">
+      <div class="port-track" id="port-track">
+        <div class="port-slide"><img src="portfolio1.jpg" alt="the꼬시네 참기름" loading="lazy"><div class="port-name"><span data-lang="kr" class="active">전통 참기름</span><span data-lang="en">Traditional Sesame Oil</span><span data-lang="jp">伝統ごま油</span><span data-lang="cn">传统芝麻油</span></div></div>
+        <div class="port-slide"><img src="portfolio2.jpg" alt="the꼬시네 국산 들기름" loading="lazy"><div class="port-name"><span data-lang="kr" class="active">국산 들기름 350mL</span><span data-lang="en">Korean Perilla Oil 350mL</span><span data-lang="jp">国産えごま油 350mL</span><span data-lang="cn">国产紫苏油 350mL</span></div></div>
+        <div class="port-slide"><img src="portfolio3.jpg" alt="the꼬시네 국산 참깨" loading="lazy"><div class="port-name"><span data-lang="kr" class="active">국산 참깨 200g</span><span data-lang="en">Korean Sesame Seeds 200g</span><span data-lang="jp">国産ごま 200g</span><span data-lang="cn">国产芝麻 200g</span></div></div>
+        <div class="port-slide"><img src="portfolio4.jpg" alt="고춧가루" loading="lazy"><div class="port-name"><span data-lang="kr" class="active">고춧가루</span><span data-lang="en">Gochugaru (Red Pepper Powder)</span><span data-lang="jp">唐辛子粉</span><span data-lang="cn">辣椒粉</span></div></div>
+        <div class="port-slide"><img src="portfolio5.jpg" alt="the꼬시네 수제 생강청" loading="lazy"><div class="port-name"><span data-lang="kr" class="active">수제 생강청 · 무방부제 · 무색소</span><span data-lang="en">Handmade Ginger Syrup · no preservatives or colorings</span><span data-lang="jp">手作り生姜シロップ・保存料・着色料不使用</span><span data-lang="cn">手工生姜茶 · 无防腐剂 · 无色素</span></div></div>
+        <div class="port-slide"><img src="portfolio6.jpg" alt="천의 상황 상황버섯" loading="lazy"><div class="port-name"><span data-lang="kr" class="active">‘천의 상황’ 상황버섯</span><span data-lang="en">"Cheon-ui Sanghwang" Sanghwang Mushroom</span><span data-lang="jp">「天のサンファン」メシマコブ</span><span data-lang="cn">"天之桑黄" 桑黄菇</span></div></div>
+        <div class="port-slide"><img src="portfolio7.jpg" alt="방앗간에서 기름을 확인하는 김선우 대표" loading="lazy"><div class="port-name"><span data-lang="kr" class="active">방앗간에서 직접 품질을 확인합니다</span><span data-lang="en">Checking quality in person at the mill</span><span data-lang="jp">製油所で自ら品質を確認します</span><span data-lang="cn">在油坊亲自确认品质</span></div></div>
+        <div class="port-slide"><img src="portfolio8.jpg" alt="기업 선물세트 상담" loading="lazy"><div class="port-name"><span data-lang="kr" class="active">기업 선물세트 맞춤 상담</span><span data-lang="en">Custom corporate gift set consultation</span><span data-lang="jp">企業ギフトセットのオーダー相談</span><span data-lang="cn">企业礼盒定制咨询</span></div></div>
+      </div>
+    </div>
+    <div class="ref-nav">
+      <button class="ref-btn" onclick="portSlide(-1)">‹</button>
+      <div class="ref-dots" id="port-dots"></div>
+      <button class="ref-btn" onclick="portSlide(1)">›</button>
+    </div>
+    <div class="ref-counter" id="port-counter"></div>
+
+    <a href="https://m.site.naver.com/2dBDi" target="_blank" rel="noopener" class="cta-order">
+      <svg class="ico" aria-hidden="true"><use href="#i-bag"/></svg>
+      <span data-lang="kr" class="active">스마트스토어에서 주문하기</span>
+      <span data-lang="en">Order on Naver Smart Store</span>
+      <span data-lang="jp">スマートストアで注文する</span>
+      <span data-lang="cn">在 Naver 智能商店下单</span>
+    </a>
+  </div>
+
+  <!-- CAREER -->
+  <div class="sec career-sec">
+    <div class="sec-label">CAREER &amp; HISTORY</div>
+    <div class="sec-title">
+      <span data-lang="kr" class="active">걸어온 길</span>
+      <span data-lang="en">Our Story</span>
+      <span data-lang="jp">これまでの歩み</span>
+      <span data-lang="cn">发展历程</span>
+    </div>
+
+    <div class="career-item">
+      <span class="ico-chip"><svg class="ico" aria-hidden="true"><use href="#i-award"/></svg></span>
+      <div>
+        <div class="career-t"><span data-lang="kr" class="active">3대 50년 전통 가업 방앗간</span><span data-lang="en">A Three-generation, 50-year Family Mill</span><span data-lang="jp">三代50年の伝統家業の製油所</span><span data-lang="cn">三代五十年传统家族油坊</span></div>
+        <div class="career-d"><span data-lang="kr" class="active">1970년대부터 이어온 한마음농산 — 전통 가업을 3대째 지키고 있습니다</span><span data-lang="en">Hanmaeum Farm Products, running since the 1970s — the family tradition now in its third generation</span><span data-lang="jp">1970年代から続くハンマウム農産 — 伝統の家業を三代目が守っています</span><span data-lang="cn">始于1970年代的 Hanmaeum 农产——第三代坚守传统家业</span></div>
+      </div>
+    </div>
+
+    <div class="career-item">
+      <span class="ico-chip"><svg class="ico" aria-hidden="true"><use href="#i-gift"/></svg></span>
+      <div>
+        <div class="career-t"><span data-lang="kr" class="active">B2B·단체선물 브랜드 the꼬시네 운영</span><span data-lang="en">Running the kkosine, a B2B &amp; Group Gift Brand</span><span data-lang="jp">B2B・団体ギフトブランド the꼬시네を運営</span><span data-lang="cn">运营 B2B · 团购礼品品牌 the꼬시네</span></div>
+        <div class="career-d"><span data-lang="kr" class="active">기업·관공서·병원 명절 선물세트와 행사 답례품 맞춤 제작</span><span data-lang="en">Custom holiday gift sets for companies, public offices and hospitals, plus event return gifts</span><span data-lang="jp">企業・官公庁・病院向けの名節ギフトセットとイベントの引き出物をオーダーメイド</span><span data-lang="cn">为企业、机关、医院定制节日礼盒及活动答谢礼</span></div>
+      </div>
+    </div>
+
+    <div class="career-item">
+      <span class="ico-chip"><svg class="ico" aria-hidden="true"><use href="#i-leaf"/></svg></span>
+      <div>
+        <div class="career-t"><span data-lang="kr" class="active">자체 제품 라인업 구축</span><span data-lang="en">Our Own Product Line-up</span><span data-lang="jp">自社製品ラインナップを構築</span><span data-lang="cn">打造自有产品线</span></div>
+        <div class="career-d"><span data-lang="kr" class="active">참기름 · 들기름 · 고춧가루 · 생강청 · 상황버섯(‘천의 상황’)</span><span data-lang="en">Sesame oil · perilla oil · gochugaru · ginger syrup · sanghwang mushroom ("Cheon-ui Sanghwang")</span><span data-lang="jp">ごま油・えごま油・唐辛子粉・生姜シロップ・メシマコブ（「天のサンファン」）</span><span data-lang="cn">芝麻油 · 紫苏油 · 辣椒粉 · 生姜茶 · 桑黄菇（"天之桑黄"）</span></div>
+      </div>
+    </div>
+
+    <div class="career-item">
+      <span class="ico-chip"><svg class="ico" aria-hidden="true"><use href="#i-building"/></svg></span>
+      <div>
+        <div class="career-t"><span data-lang="kr" class="active">부산 반여농산물도매시장 기반</span><span data-lang="en">Based at Banyeo Agricultural Wholesale Market, Busan</span><span data-lang="jp">釜山・盤如農産物卸売市場を拠点に</span><span data-lang="cn">立足釜山盘如农产品批发市场</span></div>
+        <div class="career-d"><span data-lang="kr" class="active">양념동 32호 · 식당 정기 직거래와 기업 대량 주문 공급</span><span data-lang="en">Seasoning Building Unit 32 · regular restaurant supply and corporate bulk orders</span><span data-lang="jp">ヤンニョム棟32号・飲食店への定期直取引と企業の大量注文に対応</span><span data-lang="cn">调料栋32号 · 餐厅定期直供与企业大批量订单</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="sec contact">
+    <div class="sec-label">CONTACT</div>
+    <div class="sec-title">
+      <span data-lang="kr" class="active">선물·납품 문의, 편하게 연락 주세요</span>
+      <span data-lang="en">Gift or Supply Inquiries — Get in Touch</span>
+      <span data-lang="jp">ギフト・納品のご相談はお気軽に</span>
+      <span data-lang="cn">礼品 · 供货咨询，欢迎联系</span>
+    </div>
+    <div class="con-grid">
+      <a href="tel:1833-3816" class="con-item">
+        <div class="con-item-top"><svg class="ico con-icon" aria-hidden="true"><use href="#i-phone"/></svg><span class="con-label">PHONE</span></div>
+        <div class="con-value">1833-3816</div>
+      </a>
+      <a href="mailto:ksw6666676@naver.com" class="con-item">
+        <div class="con-item-top"><svg class="ico con-icon" aria-hidden="true"><use href="#i-mail"/></svg><span class="con-label">EMAIL</span></div>
+        <div class="con-value">ksw6666676@naver.com</div>
+      </a>
+    </div>
+    <div class="link-row">
+      <a class="link-tile" href="https://mandu.bizmy.net/?u=kim-sunwoo" target="_blank" rel="noopener" aria-label="MANDU">
+        <img src="https://cardbook.bizmy.net/mandu-icon.png" alt="MANDU" width="56" height="56">
+      </a>
+      <a class="link-tile" href="https://www.instagram.com/the_kkosine" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="igGrad" cx="0.3" cy="1.07" r="1.2"><stop offset="0" stop-color="#FFD776"/><stop offset="0.25" stop-color="#F3A554"/><stop offset="0.45" stop-color="#E1306C"/><stop offset="0.75" stop-color="#C13584"/><stop offset="1" stop-color="#5851DB"/></radialGradient></defs><rect width="64" height="64" fill="url(#igGrad)"/></svg><svg class="tile-glyph" aria-hidden="true"><use href="#b-instagram"/></svg>
+      </a>
+      <a class="link-tile" href="https://m.site.naver.com/2dBDi" target="_blank" rel="noopener" aria-label="Naver Smart Store">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#03C75A"/></svg><svg class="tile-glyph sm" aria-hidden="true"><use href="#b-naver"/></svg>
+      </a>
+    </div>
+    <a class="addr-line" href="https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC%20%EB%B0%98%EC%97%AC%EB%86%8D%EC%82%B0%EB%AC%BC%EB%8F%84%EB%A7%A4%EC%8B%9C%EC%9E%A5" target="_blank" rel="noopener">
+      <svg class="ico addr-pin" aria-hidden="true"><use href="#i-pin"/></svg>
+      <span class="addr-text"><small><span data-lang="kr" class="active">방앗간 · 매장</span><span data-lang="en">MILL &amp; SHOP</span><span data-lang="jp">製油所・店舗</span><span data-lang="cn">油坊 · 门店</span></small>부산광역시 해운대구 반여농산물도매시장 양념동 32호</span>
+      <span class="addr-map"><span data-lang="kr" class="active">지도 ›</span><span data-lang="en">Map ›</span><span data-lang="jp">地図 ›</span><span data-lang="cn">地图 ›</span></span>
+    </a>
+  </div>
+
+  <!-- 액션버튼 -->
+  <div class="actions-wrap">
+    <button class="btn btn-red" onclick="shareCard()"><svg class="ico" aria-hidden="true"><use href="#i-send"/></svg>
+      <span data-lang="kr" class="active">비즈홈 전달하기</span>
+      <span data-lang="en">Share this Biz Home</span>
+      <span data-lang="jp">ビズホームを共有</span>
+      <span data-lang="cn">分享商务主页</span>
+    </button>
+    <button class="btn btn-out" onclick="saveContact()"><svg class="ico" aria-hidden="true"><use href="#i-user-plus"/></svg>
+      <span data-lang="kr" class="active">연락처 저장</span>
+      <span data-lang="en">Save contact</span>
+      <span data-lang="jp">連絡先を保存</span>
+      <span data-lang="cn">保存联系人</span>
+    </button>
+    <button class="btn btn-out" onclick="saveToCardbook({id:'kim-sunwoo',name:'김선우',nameEn:'Kim Sun-woo',title:'대표',company:'한마음농산 · the꼬시네',phone:'1833-3816',email:'ksw6666676@naver.com',chapter:'자이언츠',bni:'전통 참기름·들기름·선물세트',url:window.location.href})"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg>
+      <span data-lang="kr" class="active">카드북에 저장</span>
+      <span data-lang="en">Save to CardBook</span>
+      <span data-lang="jp">カードブックに保存</span>
+      <span data-lang="cn">保存到CardBook</span>
+    </button>
+  </div>
+
+
+  <div style="padding:14px 20px 4px;text-align:center;background:var(--light);">
+    <button id="mandu-activate-btn" onclick="activateMandu()" style="background:none;border:1px solid rgba(0,0,0,0.15);color:#777;font-size:10.5px;padding:7px 14px;border-radius:20px;cursor:pointer;font-family:inherit;">
+      본인 비즈홈이신가요? 만두 연결하기 (1회)
+    </button>
+    <div id="mandu-activate-done" style="display:none;font-size:10.5px;color:#888;padding:7px 0;">
+      만두 연결 완료 — 이제 이 카드로 DM을 받을 수 있어요
+    </div>
+  </div>
+
+
+  <!-- 푸터 -->
+
+  <footer>
+    <div class="footer-logo"><svg class="ico" aria-hidden="true"><use href="#i-leaf"/></svg>HANMAEUM · the꼬시네</div>
+    <div class="footer-sub"><span data-lang="kr" class="active">BNI 부산 자이언츠 챕터</span><span data-lang="en">BNI Busan Giants Chapter</span><span data-lang="jp">BNI 釜山ジャイアンツチャプター</span><span data-lang="cn">BNI 釜山Giants分会</span></div>
+    <div class="footer-sub">© 2026 한마음농산. All rights reserved.</div>
+  </footer>
+
+</div>
+
+<script>
+/* ===== 언어 전환 ===== */
+function switchLang(lang, btn){
+  document.querySelectorAll('[data-lang]').forEach(el=>{
+    el.classList.toggle('active', el.getAttribute('data-lang')===lang);
+  });
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+}
+
+/* ===== 리퍼럴 슬라이더 ===== */
+let refIdx=0; const refTotal=document.querySelectorAll('#ref-track .ref-card').length;
+function initSlider(dotsId, total, goFn){
+  const d=document.getElementById(dotsId); d.innerHTML='';
+  for(let i=0;i<total;i++){
+    const dot=document.createElement('div');
+    dot.className='ref-dot'+(i===0?' active':'');
+    dot.onclick=()=>goFn(i); d.appendChild(dot);
+  }
+}
+function goRef(i){
+  refIdx=(i+refTotal)%refTotal;
+  document.getElementById('ref-track').style.transform=`translateX(-${refIdx*100}%)`;
+  document.querySelectorAll('#ref-dots .ref-dot').forEach((d,j)=>d.classList.toggle('active',j===refIdx));
+  document.getElementById('ref-counter').textContent=`${refIdx+1} / ${refTotal}`;
+}
+function refSlide(dir){goRef(refIdx+dir);}
+
+/* ===== 포트폴리오 슬라이더 (자동재생) ===== */
+let portIdx=0; const portTotal=document.querySelectorAll('#port-track .port-slide').length;
+let portTimer=null, portPause=null;
+function goPort(i){
+  portIdx=(i+portTotal)%portTotal;
+  document.getElementById('port-track').style.transform=`translateX(-${portIdx*100}%)`;
+  document.querySelectorAll('#port-dots .ref-dot').forEach((d,j)=>d.classList.toggle('active',j===portIdx));
+  document.getElementById('port-counter').textContent=`${portIdx+1} / ${portTotal}`;
+}
+function portSlide(dir){goPort(portIdx+dir); pauseAuto();}
+function startAuto(){
+  clearInterval(portTimer);
+  portTimer=setInterval(()=>goPort(portIdx+1), 3500);
+}
+function pauseAuto(){
+  clearInterval(portTimer);
+  clearTimeout(portPause);
+  portPause=setTimeout(startAuto, 6000); // 6초 후 자동재생 재개
+}
+
+/* ===== 터치 스와이프 ===== */
+function bindSwipe(trackId, slideFn){
+  let sx=0; const t=document.getElementById(trackId);
+  t.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;},{passive:true});
+  t.addEventListener('touchend',e=>{
+    const dx=e.changedTouches[0].clientX-sx;
+    if(Math.abs(dx)>40) slideFn(dx<0?1:-1);
+  },{passive:true});
+}
+
+/* ===== 공유 ===== */
+/* 카카오 공식 공유: 주소 글자 없이 카드(이미지+제목+설명)만 전송.
+   카카오 개발자 사이트의 JavaScript 키를 아래에 넣으면 켜집니다. (비어 있으면 기존 링크 공유) */
+var KAKAO_JS_KEY='';
+var KAKAO_SDK='https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js';
+function loadKakao(){
+  return new Promise(function(ok,fail){
+    if(window.Kakao) return ok();
+    var s=document.createElement('script'); s.src=KAKAO_SDK; s.onload=ok; s.onerror=fail;
+    document.head.appendChild(s);
+  });
+}
+async function shareCard(){
+  if(KAKAO_JS_KEY){
+    try{
+      await loadKakao();
+      if(!Kakao.isInitialized()) Kakao.init(KAKAO_JS_KEY);
+      Kakao.Share.sendScrap({requestUrl:window.location.href});
+      return;
+    }catch(e){}
+  }
+  if(navigator.share){ navigator.share({title:document.title, text:'김선우 대표 | 한마음농산 · the꼬시네 — 3대 50년 전통 방앗간', url:window.location.href}); }
+  else{ navigator.clipboard.writeText(window.location.href).then(()=>alert(dicaT('링크가 복사되었습니다!'))); }
+}
+
+/* ===== 연락처 저장 (vCard) ===== */
+function saveContact(){
+  const v=`BEGIN:VCARD
+VERSION:3.0
+FN:김선우
+N:김;선우;;;
+ORG:한마음농산 (the꼬시네)
+TITLE:대표
+TEL;TYPE=WORK:1833-3816
+EMAIL;TYPE=INTERNET:ksw6666676@naver.com
+ADR;TYPE=WORK:;;반여농산물도매시장 양념동 32호;부산광역시 해운대구;;;대한민국
+URL:https://jinjjabg-hub.github.io/bni-giants/%EA%B9%80%EC%84%A0%EC%9A%B0/
+NOTE:3대 50년 전통 방앗간 · 참기름 · 들기름 · 고춧가루 · 생강청 · 상황버섯 · 기업 선물세트
+END:VCARD`;
+  if (window.cbSaveContact) return cbSaveContact(v);
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([v],{type:'text/vcard'})); a.download='KimSunwoo.vcf'; a.click();
+}
+
+
+/* ===== 히어로 모션 (선택) =====
+   <div class="hero" data-motion="hero.mp4"> 처럼 파일명을 넣으면 1회 재생 후 사진으로 돌아갑니다.
+   영상 마지막 장면 = hero.webp 와 같은 구도여야 이음매가 안 보입니다. 비어 있으면 CSS 등장 모션만. */
+(function(){
+  var hero=document.querySelector('.hero'), src=hero&&hero.getAttribute('data-motion');
+  if(!src) return;
+  var conn=navigator.connection||{};
+  if(conn.saveData || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  hero.classList.add('has-motion');
+  var v=document.createElement('video'), started=false;
+  function fail(){ hero.classList.remove('has-motion'); v.remove(); }
+  v.muted=true; v.playsInline=true; v.setAttribute('playsinline',''); v.setAttribute('muted','');
+  v.preload='auto'; v.src=src;
+  v.addEventListener('playing',function(){started=true;v.classList.add('on');},{once:true});
+  v.addEventListener('ended',function(){hero.classList.add('motion-done');v.classList.remove('on');setTimeout(function(){v.remove();},700);});
+  v.addEventListener('error',fail);
+  hero.insertBefore(v,hero.querySelector('.hero-grad'));
+  var p=v.play(); if(p&&p.catch) p.catch(fail);
+  setTimeout(function(){ if(!started) fail(); },4000);
+})();
+
+/* ===== 초기화 ===== */
+initSlider('ref-dots', refTotal, goRef); goRef(0); goPort(0);
+initSlider('port-dots', portTotal, goPort);
+bindSwipe('ref-track', refSlide);
+bindSwipe('port-track', d=>{portSlide(d);});
+startAuto();
+</script>
+<script src="https://cardbook.bizmy.net/save-to-cardbook.js?v=20261011b"></script>
+
+<script>
+/* ── 만두 원클릭 연결 (카드 주인 전용) ────────────────────────── */
+async function _manduWaitFirebase(maxTries) {
+  let tries = 0;
+  while ((typeof firebase === 'undefined' || !firebase.apps || !firebase.apps.length) && tries < (maxTries || 50)) {
+    await new Promise(r => setTimeout(r, 100));
+    tries++;
+  }
+  return typeof firebase !== 'undefined' && firebase.apps && firebase.apps.length > 0;
+}
+async function _manduFinishActivate(user) {
+  const slug = 'kim-sunwoo';
+  const db = firebase.firestore();
+  const existing = await db.collection('manduid_index').doc(slug).get();
+  if (existing.exists && existing.data().uid !== user.uid) {
+    const btn = document.getElementById('mandu-activate-btn');
+    if (btn) btn.style.display = 'none';
+    const done = document.getElementById('mandu-activate-done');
+    if (done) { done.textContent = dicaT('이미 연결된 비즈홈이에요'); done.style.display = 'block'; }
+    return;
+  }
+  await db.collection('users').doc(user.uid).set({
+    uid: user.uid, displayName: user.displayName || '', photoURL: user.photoURL || '',
+    email: user.email || '', manduid: slug
+  }, { merge: true });
+  await db.collection('manduid_index').doc(slug).set({
+    uid: user.uid, createdAt: firebase.firestore.FieldValue.serverTimestamp()
+  }, { merge: true });
+  const btn = document.getElementById('mandu-activate-btn');
+  const done = document.getElementById('mandu-activate-done');
+  if (btn) btn.style.display = 'none';
+  if (done) done.style.display = 'block';
+}
+async function activateMandu() {
+  if (!confirm(dicaT('본인 비즈홈이 맞나요?\n구글 로그인하면 이 비즈홈으로 만두 DM을 받을 수 있게 연결돼요.'))) return;
+  const btn = document.getElementById('mandu-activate-btn');
+  if (btn) { btn.disabled = true; btn.textContent = dicaT('연결 중...'); }
+  const ready = await _manduWaitFirebase();
+  if (!ready) {
+    if (btn) { btn.disabled = false; btn.textContent = dicaT('본인 비즈홈이신가요? 만두 연결하기 (1회)'); }
+    alert(dicaT('연결 실패. 잠시 후 다시 시도해주세요.'));
+    return;
+  }
+  try {
+    const auth = firebase.auth();
+    await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+    const provider = new firebase.auth.GoogleAuthProvider();
+    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    if (isMobile) {
+      sessionStorage.setItem('_manduPendingSlug', 'kim-sunwoo');
+      await auth.signInWithRedirect(provider);
+      return;
+    }
+    const result = await auth.signInWithPopup(provider);
+    await _manduFinishActivate(result.user);
+  } catch (e) {
+    console.error('만두 연결 실패:', e);
+    if (btn) { btn.disabled = false; btn.textContent = dicaT('본인 비즈홈이신가요? 만두 연결하기 (1회)'); }
+    alert(dicaT('연결 중 오류가 발생했어요.'));
+  }
+}
+(async function () {
+  if (!sessionStorage.getItem('_manduPendingSlug')) return;
+  const ready = await _manduWaitFirebase();
+  sessionStorage.removeItem('_manduPendingSlug');
+  if (!ready) return;
+  try {
+    const res = await firebase.auth().getRedirectResult();
+    if (res && res.user) await _manduFinishActivate(res.user);
+  } catch (e) { console.error(e); }
+})();
+</script>
+<script>
+(function(){
+  var LOG_URL = "https://script.google.com/macros/s/AKfycbz5VDYuWaAQiE9jxZ9r4dew_DgOyMuB_lj1P0K9YCtY1APweG-iKg7T5IZHqylLojbE/exec";
+  var SLUG = document.title;
+  function dicaLog(type){
+    try { fetch(LOG_URL + "?slug=" + encodeURIComponent(SLUG) + "&event=" + type, {mode:"no-cors"}); } catch(e){}
+  }
+  dicaLog('view');
+
+  document.addEventListener('DOMContentLoaded', function(){
+    var saveBtn = document.querySelector('.btn[onclick^="saveContact"]');
+    var cardBtn = document.querySelector('.btn-secondary');
+    if (saveBtn) saveBtn.addEventListener('click', function(){ dicaLog('save_vcard'); });
+    // 카드북 저장은 누른 순간이 아니라 실제로 저장에 성공했을 때만 센다
+    window.addEventListener('cardbook:saved', function(){ dicaLog('save_cardbook'); });
+
+    var statBtn = document.createElement('div');
+    statBtn.innerHTML = '<svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg> ' + dicaT('카드 현황 보기');
+    statBtn.style.cssText = 'position:fixed;bottom:16px;right:16px;background:rgba(0,0,0,0.65);color:#fff;padding:8px 14px;border-radius:20px;font-size:12px;cursor:pointer;z-index:9999;font-family:inherit;display:flex;align-items:center;gap:6px;box-shadow:0 2px 10px rgba(0,0,0,0.3);';
+    statBtn.onclick = function(){
+      statBtn.style.cursor = 'default';
+      statBtn.textContent = dicaT('불러오는 중...');
+      fetch(LOG_URL + "?action=stats&slug=" + encodeURIComponent(SLUG))
+        .then(function(r){ return r.json(); })
+        .then(function(d){
+          statBtn.textContent = dicaT('조회 {0}회 · 저장 {1}회', d.view, d.save);
+        });
+    };
+    document.body.appendChild(statBtn);
+  });
+})();
+</script>
+<script src="https://jinjjabg-hub.github.io/NAMECARD/dica-edit.js" data-repo="bni-giants" data-slug="김선우" defer></script>
+</body>
+</html>
