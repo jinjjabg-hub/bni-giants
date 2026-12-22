@@ -1,0 +1,1 @@
+- 2026-12-22 | 만두 링크 추가 요청 | 만두 아이콘과 "MANDU로 바로 연락" 버튼 주소를 https://mandu.bizmy.net/?u=mandu_5zqcq&dm=1 로 변경
