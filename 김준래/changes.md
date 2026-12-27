@@ -1,1 +1,2 @@
 - 2026-12-27 | 히어로 모션 요청 | 사진에 박혀 있던 MooNee DESIGN 로고를 지운 hero_clean.jpg 위에, 로고를 한 글자씩 등장시키는 모션 추가
+- 2026-12-27 | 만두 링크 변경 요청 | 만두 아이콘 주소를 https://mandu.bizmy.net/?u=guletnaru811&dm=1 로 변경
