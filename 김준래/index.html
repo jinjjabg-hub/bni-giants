@@ -86,12 +86,34 @@ body {
   position: relative; height: 100svh; min-height: 580px;
   overflow: hidden; margin-top: 38px;
 }
-.hero-img {
-  width: 100%; height: 100%; object-fit: cover;
-  object-position: center 40%; display: block; filter: brightness(0.38);
+.hero { container-type: size; }
+/* 사진과 로고를 한 덩어리로 cover 배치 (사진 4:3) */
+.hero-art {
+  position: absolute;
+  width: max(100cqw, 133.333cqh); height: max(100cqh, 75cqw);
+  left: calc((100cqw - max(100cqw, 133.333cqh)) * .5);
+  top: calc((100cqh - max(100cqh, 75cqw)) * .4);
   transition: transform 8s ease;
 }
-.hero:hover .hero-img { transform: scale(1.03); }
+.hero:hover .hero-art { transform: scale(1.03); }
+.hero-img { width: 100%; height: 100%; display: block; filter: brightness(0.38); }
+/* MooNee DESIGN 한 글자씩 등장 */
+.hero-motion-logo {
+  position: absolute; left: 32.33%; top: 10.2%; width: 29.86%;
+  aspect-ratio: 2576 / 1025; opacity: .6;
+}
+.hero-motion-logo img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  animation: letterIn .7s cubic-bezier(.2,1.4,.4,1) both;
+}
+.hero-motion-logo img.pl { animation-name: personL; }
+.hero-motion-logo img.pr { animation-name: personR; }
+.hero-motion-logo img.d { animation-name: letterUp; }
+@keyframes letterIn { from { opacity: 0; transform: translateY(-45%) scale(.9); } to { opacity: 1; transform: none; } }
+@keyframes letterUp { from { opacity: 0; transform: translateY(30%); } to { opacity: 1; transform: none; } }
+@keyframes personL { from { opacity: 0; transform: translateX(-18%); } to { opacity: 1; transform: none; } }
+@keyframes personR { from { opacity: 0; transform: translateY(-35%); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .hero-motion-logo img { animation: none; } }
 .hero-overlay {
   position: absolute; inset: 0;
   background: linear-gradient(
@@ -457,7 +479,25 @@ em.acc,.hero-name em{font-style:normal;}
 
 <!-- ══════════ HERO ══════════ -->
 <section class="hero">
-  <img class="hero-img" src="hero.jpg" alt="무늬디자인 공간">
+  <div class="hero-art">
+    <img class="hero-img" src="hero_clean.jpg" alt="무늬디자인 공간">
+    <div class="hero-motion-logo" role="img" aria-label="MooNee Design">
+      <img class="" src="logo_motion.png" alt="" style="clip-path:polygon(7.61% 0.00%,28.03% 0.00%,28.03% 58.54%,7.61% 58.54%);animation-delay:0.35s">
+      <img class="" src="logo_motion.png" alt="" style="clip-path:polygon(28.03% 0.00%,40.68% 0.00%,40.68% 58.54%,28.03% 58.54%);animation-delay:0.55s">
+      <img class="" src="logo_motion.png" alt="" style="clip-path:polygon(40.68% 0.00%,53.11% 0.00%,53.11% 58.54%,40.68% 58.54%);animation-delay:0.75s">
+      <img class="" src="logo_motion.png" alt="" style="clip-path:polygon(53.11% 0.00%,65.10% 0.00%,65.10% 58.54%,53.11% 58.54%);animation-delay:0.95s">
+      <img class="" src="logo_motion.png" alt="" style="clip-path:polygon(65.10% 0.00%,77.91% 0.00%,77.91% 58.54%,65.10% 58.54%);animation-delay:1.15s">
+      <img class="" src="logo_motion.png" alt="" style="clip-path:polygon(77.91% 0.00%,88.04% 0.00%,88.04% 21.46%,91.30% 29.27%,91.30% 58.54%,77.91% 58.54%);animation-delay:1.35s">
+      <img class="pl" src="logo_motion.png" alt="" style="clip-path:polygon(0.00% 0.00%,7.61% 0.00%,7.61% 58.54%,0.00% 58.54%);animation-delay:1.75s">
+      <img class="pr" src="logo_motion.png" alt="" style="clip-path:polygon(88.04% 0.00%,100.00% 0.00%,100.00% 58.54%,91.30% 58.54%,91.30% 29.27%,88.04% 21.46%);animation-delay:1.95s">
+      <img class="d" src="logo_motion.png" alt="" style="clip-path:polygon(20.57% 62.44%,32.22% 62.44%,32.22% 100.00%,20.57% 100.00%);animation-delay:2.10s">
+      <img class="d" src="logo_motion.png" alt="" style="clip-path:polygon(32.22% 62.44%,41.77% 62.44%,41.77% 100.00%,32.22% 100.00%);animation-delay:2.23s">
+      <img class="d" src="logo_motion.png" alt="" style="clip-path:polygon(41.77% 62.44%,52.41% 62.44%,52.41% 100.00%,41.77% 100.00%);animation-delay:2.36s">
+      <img class="d" src="logo_motion.png" alt="" style="clip-path:polygon(52.41% 62.44%,55.20% 62.44%,55.20% 100.00%,52.41% 100.00%);animation-delay:2.49s">
+      <img class="d" src="logo_motion.png" alt="" style="clip-path:polygon(55.20% 62.44%,67.62% 62.44%,67.62% 100.00%,55.20% 100.00%);animation-delay:2.62s">
+      <img class="d" src="logo_motion.png" alt="" style="clip-path:polygon(67.62% 62.44%,78.42% 62.44%,78.42% 100.00%,67.62% 100.00%);animation-delay:2.75s">
+    </div>
+  </div>
   <div class="hero-overlay"></div>
   <div class="hero-line"></div>
 
