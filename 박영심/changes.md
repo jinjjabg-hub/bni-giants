@@ -1,0 +1,1 @@
+- 2026-12-27 | 만두 링크 변경 요청 | 만두 아이콘 주소를 https://mandu.bizmy.net/?u=zerosimp 로 변경
